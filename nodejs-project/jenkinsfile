@@ -1,0 +1,39 @@
+pipeline{
+    agent any
+    stages{
+        stage('cloning from github'){
+            steps{
+                echo "cloning repository"
+                git  https://github.com/gracyteresa/jenkins.git
+            }
+
+        }
+        stage('install express from npm'){
+            steps{
+            echo "installing express "
+            sh 'npm install express'
+            }
+        }
+        stage('Run Tests') {
+            steps {
+                echo "Running tests..."
+                sh 'npm test'
+            }
+        }
+        stage('deploy nodejs'){
+            steps{
+                echo("deploying..")
+                sh 'nohup npm start &'
+            }
+        }
+
+    }
+    post{
+        success{
+            echo "successfully build"
+        }
+        failure{
+            echo " pipeline failed"
+        }
+    }
+}
