@@ -10,18 +10,21 @@ pipeline{
         }
         stage('install express from npm'){
             steps{
+            dir('nodejs-project')
             echo "installing express "
             sh 'npm install express'
             }
         }
         stage('Run Tests') {
             steps {
+                dir('nodejs-project')
                 echo "Running tests..."
                 sh 'npm test'
             }
         }
         stage('deploy nodejs'){
             steps{
+                dir('nodejs-project')
                 echo("deploying..")
                 sh 'nohup npm start &'
             }
